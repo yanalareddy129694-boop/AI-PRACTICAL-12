@@ -1,0 +1,32 @@
+
+# KNN Classification using Python
+
+from sklearn.neighbors import KNeighborsClassifier
+
+# Training dataset
+X = [[1], [2], [3], [6], [7], [8]]
+y = ["Fail", "Fail", "Fail", "Pass", "Pass", "Pass"]
+
+# Create KNN model
+model = KNeighborsClassifier(n_neighbors=3)
+
+# Train the model
+model.fit(X, y)
+
+# Predict results
+test = [[2], [7], [4]]
+
+predictions = model.predict(test)
+
+# Display results
+for i in range(len(test)):
+    print("Study Hours:", test[i][0],
+          "Prediction:", predictions[i])
+
+# Compare actual and predicted results
+actual = ["Fail", "Pass", "Pass"]
+
+print("\nComparison:")
+for i in range(len(actual)):
+    print("Actual:", actual[i],
+          "Predicted:", predictions[i])
